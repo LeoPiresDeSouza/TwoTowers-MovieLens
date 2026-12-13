@@ -1,5 +1,9 @@
 <header class="cabecalho">
-  <span class="marca">Deep Blues Estudo</span>
+  <span class="marca">Deep Blues Estudo
+    <!-- target="_blank" abre numa aba nova: o perfil continua aberto nesta.
+         rel="noopener" impede a aba nova de mexer nesta. -->
+    <a class="apostila" href="/apostila" target="_blank" rel="noopener">Apostila</a>
+  </span>
   {% if perfil %}
   <nav><a href="/">Para você</a> · <a href="/catalogo">Catálogo</a></nav>
   <span class="perfil">{{ perfil.nome }} · #{{ perfil.usuario_id }} · <a href="/sair">Trocar perfil</a></span>

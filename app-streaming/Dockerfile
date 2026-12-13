@@ -16,6 +16,8 @@ RUN pip install --no-cache-dir fastapi uvicorn jinja2 python-multipart requests 
 COPY app-streaming/streaming.py /app/streaming.py
 COPY app-streaming/templates /app/templates
 COPY app-streaming/static /app/static
+# A apostila, servida em /apostila. Fica ao lado do streaming.py.
+COPY apostila-two-tower.html /app/apostila-two-tower.html
 
 # 0.0.0.0 escuta fora do container. A porta 8001 deixa a 8000 para a API.
 CMD ["uvicorn", "streaming:app", "--host", "0.0.0.0", "--port", "8001"]

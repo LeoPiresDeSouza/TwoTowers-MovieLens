@@ -10,6 +10,7 @@ O que tem:
 - **Continuar assistindo**: os filmes começados e não terminados.
 - **Página do filme**: "assistir" (40%, 60%, 80% ou tudo), dar nota de 1 a 5, e a fileira "Quem gostou deste também costuma gostar de".
 - **Catálogo**: os 1.682 filmes por título, com filtro de gênero e busca.
+- **Apostila** (`/apostila`): o link laranja do cabeçalho abre a apostila do projeto numa aba nova.
 
 ## O que esperar da aplicação
 

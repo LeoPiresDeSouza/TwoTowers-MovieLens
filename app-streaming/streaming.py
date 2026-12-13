@@ -14,7 +14,7 @@ from urllib.parse import quote, urlencode
 import requests
 from dotenv import load_dotenv
 from fastapi import FastAPI, Form, HTTPException, Request
-from fastapi.responses import RedirectResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import URL, create_engine, text
@@ -670,6 +670,40 @@ def criar_perfil(
     resposta.set_cookie(key="usuario_id", value=str(novo_id))
     resposta.set_cookie(key="sessao_id", value=str(uuid.uuid4()))
     return resposta
+
+
+@app.get("/apostila")
+def apostila():
+    """
+    O que resolve: devolve a apostila do projeto, para quem usa a
+    aplicação ler sem sair dela nem ir ao GitHub. O link "Apostila" do
+    cabeçalho abre este endereço numa aba nova.
+
+    Entrada:
+        Nenhuma. Não precisa de perfil: a página de entrada também
+        mostra o link.
+
+    Saída:
+        FileResponse com o arquivo apostila-two-tower.html, servido como
+        página HTML. Se o arquivo não estiver em nenhum dos dois lugares
+        abaixo, HTTPException 404.
+
+    Por que aqui: a apostila é um arquivo HTML só, sem nada externo.
+    Servi-la daqui não depende de outro site nem de login, e a versão
+    lida é sempre a do mesmo repositório do código.
+    """
+
+    # Dois lugares possíveis, na ordem:
+    # no container, o Dockerfile copia o arquivo para /app, ao lado deste;
+    # em casa, ele está na raiz do repositório, uma pasta acima de app-streaming.
+    for caminho in (pasta / "apostila-two-tower.html", pasta.parent / "apostila-two-tower.html"):
+        # is_file() diz se o caminho existe e é um arquivo.
+        if caminho.is_file():
+            # FileResponse manda o arquivo inteiro. media_type diz ao
+            # navegador que é uma página HTML, para ele mostrar e não baixar.
+            return FileResponse(caminho, media_type="text/html")
+
+    raise HTTPException(status_code=404, detail="A apostila não está nesta instalação.")
 
 
 @app.get("/sair")

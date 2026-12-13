@@ -9,6 +9,8 @@
   --botao-hover: #378ADD;
   --botao-texto: #FFFFFF;
   --apagado:     #3A4F6E;
+  --destaque:    #F28C28;
+  --destaque-texto: #1A1206;
 }
 
 /* border-box faz padding e borda entrarem na largura declarada. */
@@ -40,6 +42,13 @@ h2 { font-size: 18px; font-weight: 600; margin: 24px 0 10px; }
   padding: 14px 0; border-bottom: 1px solid var(--borda); margin-bottom: 8px;
 }
 .cabecalho .marca { font-size: 18px; font-weight: 600; color: var(--texto); }
+/* O link da apostila, em laranja, ao lado do nome da aplicação. */
+.cabecalho .apostila {
+  margin-left: 12px; padding: 4px 12px; border-radius: 8px;
+  background: var(--destaque); color: var(--destaque-texto);
+  font-size: 14px; font-weight: 700; text-decoration: none; vertical-align: middle;
+}
+.cabecalho .apostila:hover { filter: brightness(1.1); }
 .cabecalho nav a { margin: 0 8px; }
 .cabecalho .perfil { font-size: 13px; color: var(--texto-suave); }
 
