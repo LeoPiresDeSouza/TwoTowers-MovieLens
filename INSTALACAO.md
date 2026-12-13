@@ -394,7 +394,7 @@ Abra no navegador:
    - aparece a fileira **"Combina com seus interesses recentes"**, montada a partir das suas notas altas, sem treinar nada.
 6. "Assista" um filme até 40% e volte: ele aparece em **"Continuar assistindo"**.
 
-As notas que você dá ficam guardadas no banco e entram no próximo treino (passo 10).
+O resto do "Para você" **não muda** com as notas: a ordem dele vem do modelo treinado e só muda num retreino (passo 10), que aprende com as notas guardadas no banco. Quem muda na hora é a fileira dos interesses. O que cada fileira faz, e por quê: [O que esperar da aplicação](app-streaming/README.md#o-que-esperar-da-aplicação).
 
 ---
 

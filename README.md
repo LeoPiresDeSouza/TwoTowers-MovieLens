@@ -6,6 +6,8 @@ O modelo é o **two-tower** (duas torres): uma torre resume cada pessoa numa lis
 
 O projeto vem com uma **apostila** (`apostila-two-tower.html`, abra no navegador), escrita junto com o código, que explica cada passo para quem está começando: parte de um exemplo de quatro pessoas e quatro filmes e chega ao projeto real.
 
+**Experimente sem instalar:** <https://twotowers.deepblues.com.br>. Escolha um perfil do MovieLens ou crie o seu, dê notas e veja as fileiras mudarem. É uma demonstração: os perfis e as notas criados lá são apagados todo dia. O que esperar de cada fileira: [app-streaming/README.md](app-streaming/README.md#o-que-esperar-da-aplicação).
+
 ## O que tem aqui
 
 | Pasta | O que é |

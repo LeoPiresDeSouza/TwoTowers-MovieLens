@@ -11,7 +11,22 @@ O que tem:
 - **Página do filme**: "assistir" (40%, 60%, 80% ou tudo), dar nota de 1 a 5, e a fileira "Quem gostou deste também costuma gostar de".
 - **Catálogo**: os 1.682 filmes por título, com filtro de gênero e busca.
 
-Assistir até o fim ou dar uma nota tira o filme do "Para você". As notas também entram no próximo retreino.
+## O que esperar da aplicação
+
+Cada fileira responde a uma pergunta diferente e muda por um motivo diferente. A tela traz uma linha curta abaixo de cada título com o resumo.
+
+| Fileira | De onde vem | O que a faz mudar | Quando |
+|---|---|---|---|
+| **Para você** | a torre da pessoa comparada com todos os filmes (produto escalar), na API | a **ordem** só muda num **retreino** (T6), que aprende com as notas dadas aqui; até lá, a nota só **tira** filmes | ordem: no retreino; filmes vistos até o fim ou avaliados: saem na hora |
+| **Combina com seus interesses recentes** | a média dos vetores das 5 notas 4 ou 5 mais recentes, comparada com os filmes (cosseno) | cada nota nova | na hora |
+| **Quem gostou deste também costuma gostar de** (página do filme) | os 10 filmes de vetor mais parecido com o deste | nada; a lista é do filme, igual para todo mundo | só no retreino |
+| **Continuar assistindo** | os plays de 40%, 60% ou 80% | assistir até o fim tira o filme daqui | na hora |
+
+"Parecido" quer dizer **agradar às mesmas pessoas**, não ter o mesmo gênero: o vetor do filme foi aprendido com quem gostou de quê. Por isso uma nota alta num filme de ficção científica pode trazer clássicos de suspense (capítulo 19 da apostila).
+
+**Filmes que o modelo não conhece.** O treino só viu notas até março de 1998. Um filme lançado ou avaliado só depois disso (por exemplo, Mercury Rising, 1998) não tem um vetor que diga quem gosta dele: fica sem a fileira de parecidos e não entra nos interesses recentes.
+
+**Pessoa nova.** Quem cria um perfil começa só com o cadastro (idade, sexo e ocupação): o "Para você" é o de qualquer pessoa com o mesmo cadastro. As notas dela entram no modelo no próximo retreino.
 
 O ambiente desta pasta é só dela. Não instala o pacote do treino nem o TensorFlow.
 

@@ -10,6 +10,7 @@
 <div class="pagina">
 {% include "cabecalho.html" %}
 <h2>Para você</h2>
+<p class="suave">Escolhidos pelo modelo para o seu perfil. A ordem só muda quando o modelo é treinado de novo; filmes assistidos até o fim ou avaliados saem daqui na hora.</p>
 {% if aviso %}
 <p class="aviso">{{ aviso }}</p>
 {% else %}
@@ -21,15 +22,18 @@
 {% endif %}
 {% if interesses %}
 <h2>Combina com seus interesses recentes</h2>
-<p>A partir das suas notas altas: {{ base_titulos }}</p>
+<p class="suave">Parecidos com as suas últimas notas 4 e 5 ({{ base_titulos }}). Muda na hora, a cada nota.</p>
 <div class="grade">
   {% for filme in interesses %}
   {% include "cartao.html" %}
   {% endfor %}
 </div>
+{% else %}
+<p class="suave">Dica: dê nota 4 ou 5 a um filme (dos que o modelo conhece, lançados até o começo de 1998) e aparece aqui a fileira "Combina com seus interesses recentes", que muda a cada nota.</p>
 {% endif %}
 {% if continuar %}
 <h2>Continuar assistindo</h2>
+<p class="suave">Filmes começados e não terminados.</p>
 <div class="grade">
   {% for filme in continuar %}
   {% include "cartao.html" %}
