@@ -73,6 +73,8 @@ Parecido, aqui, é agradar às mesmas pessoas: o vetor do filme foi aprendido co
 
 Se o filme não tiver vetor, a resposta vem com `quantidade` 0. Sem essa conferência, o `ORDER BY` com vetor nulo devolveria 10 filmes quaisquer.
 
+Só entram filmes que o treino conheceu (o vocabulário do `tokenizacao.json`). Um filme fora dele (lançado ou avaliado só depois do corte de 1998, como o Mercury Rising, 917) usa a linha 0 do embedding, a mesma de todos os desconhecidos: os parecidos dele seriam os outros desconhecidos. Por isso ele devolve `quantidade` 0, e nenhum desconhecido aparece na lista de outro filme (capítulo 19 da apostila).
+
 Exemplo, o Star Wars (`filme_id` 50). Sem subir o servidor:
 
 ```powershell
@@ -84,6 +86,8 @@ A lista tem 10 títulos, sem o 50, e inclui Return of the Jedi. No Swagger, o me
 ## Interesses recentes
 
 `GET /recomendacoes/{usuario_id}/interesses` também não usa a torre. A base são as notas da aplicação (`acao = 'nota'` em `eventos_navegacao`). Vale a última nota de cada filme: se a pessoa deu 5 e depois 2, fica o 2. Nota ≥ 4 entra na base, no máximo as 5 mais recentes. A busca é a média desses vetores, cada um com tamanho 1 antes da média (`l2_normalize`), e devolve os 10 de menor distância de cosseno. Saem da lista os filmes de `avaliacoes`, o play completo e qualquer filme que ela tenha avaliado na aplicação, com qualquer nota.
+
+Filmes que o treino não conheceu ficam fora da base e da resposta, pelo mesmo motivo dos parecidos.
 
 Sem nota alta, `quantidade` é 0 e `base` vem vazia.
 

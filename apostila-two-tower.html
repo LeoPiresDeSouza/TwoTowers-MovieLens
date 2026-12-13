@@ -5012,7 +5012,13 @@ LIMIT 10</code></pre>
   </div>
   <p>Na tela, a fileira aparece logo depois de "Para você", com uma linha que diz de onde ela veio: "A partir das suas notas altas: Return of the Jedi (1983), Star Wars (1977)". Quem ainda não deu nenhuma nota alta não vê a fileira. Para essa pessoa não falta nada: a vitrine "Para você", do two-tower, já recomenda pelo cadastro, como no caso da linha 0 (capítulo 18).</p>
 
-  <h3>6. Três listas, três perguntas</h3>
+    <div class="callout warn">
+    <div class="callout-label">Cuidado · o filme que o treino não conheceu</div>
+    <p>Na demonstração pública, uma pessoa deu nota 5 a Alphaville, Dr. Strangelove, 187 e Mercury Rising. A fileira dos interesses recentes trouxe filmes de 1997 e 1998 pouco conhecidos, nada parecido com os dois clássicos. O culpado era o <strong>Mercury Rising</strong>: lançado em março de 1998, depois do corte, ele nunca apareceu num par de treino. Como a pessoa nova do <a href="#cap-18">capítulo 18</a>, ele cai na <strong>linha 0</strong> da tabela de embedding, a do "filme desconhecido", a mesma dos 310 filmes fora do vocabulário. O vetor dele não diz quem gosta dele; diz só o gênero e o ano. Na média das notas altas, ele valia um quarto e puxava a busca para perto dos desconhecidos e dos filmes mal treinados.</p>
+    <p>A correção foi pequena: as duas listas de filme com filme (esta e a "Quem gostou deste também costuma gostar de") só usam filmes que o treino conheceu, os que estão no vocabulário gravado no <code>tokenizacao.json</code>. Um filme desconhecido fica sem fileira de parecidos: melhor uma fileira vazia do que uma errada. O efeito foi maior do que parecia: 462 dos 1.372 filmes conhecidos tinham algum desconhecido entre os seus 10 parecidos. A lição: <strong>a linha 0 existe dos dois lados</strong>, para pessoas e para filmes.</p>
+  </div>
+
+<h3>6. Três listas, três perguntas</h3>
   <p>A página inicial e a página do filme agora têm três tipos de lista. Vale ver lado a lado o que cada uma compara:</p>
   <div class="tablewrap">
     <table>
