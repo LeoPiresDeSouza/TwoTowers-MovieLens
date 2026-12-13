@@ -57,7 +57,15 @@ git --version
 
 Cada comando responde com um número de versão. O do Python deve começar com `Python 3.13`.
 
-> **No Linux/macOS:** instale o Docker Engine com o plugin `compose` (no Linux) ou o Docker Desktop (no macOS). Confira o Python com `python3.13 --version`. No Linux, se o `docker` pedir `sudo`, adicione seu usuário ao grupo `docker` (`sudo usermod -aG docker $USER`) e entre de novo na sessão.
+> **No Linux/macOS:** instale o Docker Engine com o plugin `compose` (no Linux) ou o Docker Desktop (no macOS). No Linux, se o `docker` pedir `sudo` ou der `permission denied`, adicione seu usuário ao grupo `docker` (`sudo usermod -aG docker $USER`) e entre de novo na sessão.
+>
+> **Python 3.13 no Linux:** distribuições novas (como o Ubuntu 26.04) já vêm com o 3.14 e não têm pacote do 3.13. O jeito mais simples é o [uv](https://docs.astral.sh/uv/), que instala a versão na pasta do usuário, sem mexer no Python do sistema:
+> ```bash
+> curl -LsSf https://astral.sh/uv/install.sh | sh
+> ~/.local/bin/uv python install 3.13
+> python3.13 --version
+> ```
+> Se o `python3.13` não for encontrado, abra um terminal novo (o instalador acrescenta `~/.local/bin` ao `PATH`).
 
 ---
 
@@ -107,15 +115,17 @@ Os dados são do GroupLens Research, da Universidade de Minnesota. A licença pe
 
 ### Baixar e descompactar
 
-O zip precisa ser **descompactado dentro da pasta `base-de-dados`**. Ele já contém uma pasta `ml-100k`, então o resultado fica em `base-de-dados/ml-100k/`.
+1. **Baixe pelo navegador.** Abra <https://grouplens.org/datasets/movielens/100k/> e clique em `ml-100k.zip` (cerca de 5 MB). Salve o arquivo dentro da pasta `base-de-dados` do projeto.
+2. **Descompacte dentro da pasta `base-de-dados`.** O zip já contém uma pasta `ml-100k`, então o resultado fica em `base-de-dados/ml-100k/`.
 
 ```powershell
 cd base-de-dados
-Invoke-WebRequest -Uri https://files.grouplens.org/datasets/movielens/ml-100k.zip -OutFile ml-100k.zip
 Expand-Archive -Path ml-100k.zip -DestinationPath . -Force
 ```
 
-O zip tem cerca de 5 MB. Se preferir, baixe pelo navegador e descompacte com o Windows Explorer, desde que o resultado seja o mesmo.
+(Ou clique com o botão direito no zip, "Extrair tudo…", e escolha a própria pasta `base-de-dados`.)
+
+**Por que pelo navegador:** o servidor do GroupLens não envia um dos certificados da cadeia HTTPS (o intermediário). O navegador completa a cadeia sozinho, mas o `Invoke-WebRequest` e o `curl` recusam a conexão com um erro de certificado. Não desligue a verificação do certificado para contornar: baixe pelo navegador.
 
 **Confira:**
 
@@ -133,13 +143,16 @@ Os três arquivos precisam existir. São eles que a carga lê:
 
 **Erro comum:** descompactar e ficar com `ml-100k/ml-100k/u.user` (uma pasta dentro da outra). O certo é `base-de-dados/ml-100k/u.user`.
 
-> **No Linux/macOS:**
+> **No Linux/macOS:** baixe pelo navegador da mesma forma e descompacte:
 > ```bash
 > cd base-de-dados
-> curl -O https://files.grouplens.org/datasets/movielens/ml-100k.zip
 > unzip ml-100k.zip
 > ls ml-100k/u.user ml-100k/u.item ml-100k/u.data
 > ```
+> Sem o `unzip` (o Ubuntu de servidor não traz): `sudo apt install unzip`, ou use o Python do sistema: `python3 -m zipfile -e ml-100k.zip .`
+>
+> **Num servidor sem navegador:** baixe no seu computador e copie com `scp`:
+> `scp ml-100k.zip usuario@servidor:caminho/TwoTowers-MovieLens/base-de-dados/`
 
 ### Como o banco enxerga esses arquivos
 
@@ -297,7 +310,7 @@ Depois, o programa:
 
 1. lê filmes, pessoas e avaliações do banco;
 2. separa passado e futuro: as 80% avaliações mais antigas para o treino, as 20% mais recentes para o teste;
-3. treina as duas torres, mostrando a perda de cada época (com o `.env` padrão, 10 épocas, perto de 1 minuto);
+3. treina as duas torres, mostrando a perda de cada época (com o `.env` padrão, 10 épocas, de 15 segundos a 1 minuto, conforme o computador);
 4. mede o recall@20 antes e depois do treino;
 5. grava a torre em `src-treinamento/artefatos/` e copia o que a API precisa para `src-api-consulta/artefatos/`;
 6. apaga e grava os 1.682 vetores de filme em `filmes_vetores`;
@@ -311,7 +324,7 @@ Pronto. A torre foi substituída.
   conferência pela busca no banco: 0.1… (igual à memória)
 ```
 
-O recall geral fica perto de 0,10. Os valores de referência de cada configuração estão em [src-treinamento/README.md](src-treinamento/README.md#recalls-de-referência).
+O recall geral fica perto de 0,11 (num teste em Linux, com o `.env` padrão, deu 0,1147). O número exato muda um pouco com o computador e a configuração. Os valores de referência de cada configuração estão em [src-treinamento/README.md](src-treinamento/README.md#recalls-de-referência).
 
 E os arquivos da torre existem:
 
@@ -420,6 +433,7 @@ Para mudar o treino (mais camadas, mais épocas, ligar e desligar o ID dropout),
 |---|---|---|
 | `connection timeout` / `connection refused` no treino | o Docker Desktop está fechado ou o banco não subiu | abra o Docker Desktop, confira com `docker ps` |
 | `port is already allocated` (5432, 8000 ou 8001) | outro programa usa a porta | pare o outro programa; se for uma API ou aplicação rodando com uvicorn, Ctrl+C nela |
+| erro de certificado (`SEC_E_UNTRUSTED_ROOT`, `unable to get local issuer certificate`) ao baixar o MovieLens | o servidor do GroupLens não envia o certificado intermediário | baixe pelo navegador (passo 4) |
 | `could not open file "/data/u.user"` | a pasta `ml-100k` não está em `base-de-dados/ml-100k/` | volte ao passo 4; depois `docker compose up -d --force-recreate` em `base-de-dados` |
 | `pip install` falha no TensorFlow | Python errado (3.14 ou 3.12) | apague a pasta `.venv` e crie de novo com `py -3.13` (no Linux/macOS, `python3.13`) |
 | `permission denied` ao rodar `docker` (Linux) | seu usuário não está no grupo `docker` | `sudo usermod -aG docker $USER` e entre de novo na sessão |
