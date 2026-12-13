@@ -301,13 +301,28 @@ def parecidos(filme_id: int):
         dict com filme_id, quantidade e filmes. filmes é uma lista de
         dicts filme_id (int) e titulo (str), no mesmo formato de
         recomendacoes. quantidade é o tamanho dessa lista. Sem vetor
-        para esse filme, quantidade é 0 e filmes fica [].
+        para esse filme, ou com um filme que o treino não conheceu,
+        quantidade é 0 e filmes fica []: a página do filme esconde a
+        fileira.
 
     Por que aqui: filme com filme não passa pela torre. Os vetores já
     estão em filmes_vetores. A busca é SQL, com a distância de cosseno
     do pgvector (<=>). Pessoa com filme continua no GET /recomendacoes,
     com o produto escalar do treino (<#>).
+    Só entram filmes que o treino conheceu (filmes_conhecidos). Um filme
+    fora do vocabulário usa a linha 0 do embedding, a mesma de todos os
+    desconhecidos: os "parecidos" dele seriam os outros desconhecidos,
+    não quem agrada às mesmas pessoas. Sem os artefatos não há
+    vocabulário: responde 503, como /recomendacoes.
     """
+
+    if torre is None:
+        # 503: o serviço não está pronto. detail é o texto que volta no JSON.
+        raise HTTPException(status_code=503, detail=aviso)
+
+    # O treino não conheceu este filme: não há o que comparar.
+    if filme_id not in filmes_conhecidos:
+        return {"filme_id": filme_id, "quantidade": 0, "filmes": []}
 
     # engine.connect abre uma conexão e devolve ela no fim do bloco.
     # Não grava nada, então não precisa de transação.
@@ -344,12 +359,14 @@ def parecidos(filme_id: int):
         # 1.672 com cosseno).
         # filme_id <> :filme_id tira o próprio filme. Não há NOT IN de
         # avaliacoes nem de play: a lista não é de uma pessoa.
+        # ANY(:conhecidos) deixa só os filmes que o treino conheceu.
         linhas = conexao.execute(
             text(
                 """
                 SELECT v.filme_id, f.titulo
                 FROM filmes_vetores v JOIN filmes f ON f.filme_id = v.filme_id
                 WHERE v.filme_id <> :filme_id
+                  AND v.filme_id = ANY(:conhecidos)
                 ORDER BY v.embedding <=> CAST(:vetor AS vector) ASC
                 LIMIT :limite
                 """
@@ -358,6 +375,7 @@ def parecidos(filme_id: int):
                 "filme_id": filme_id,
                 "vetor": texto_vetor,
                 "limite": PARECIDOS,
+                "conhecidos": filmes_conhecidos,
             },
         )
         filmes = []
