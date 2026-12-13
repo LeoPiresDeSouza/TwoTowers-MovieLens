@@ -1,0 +1,24 @@
+# ambientes e caches Python
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/*.egg-info/
+**/*.pyc
+
+# senha e caminhos locais
+**/.env
+
+# a torre gerada pelo treino; cada treino regrava
+src-treinamento/artefatos/
+src-api-consulta/artefatos/
+
+# dados do MovieLens: a licença do GroupLens não permite redistribuir.
+# Cada um baixa o zip do site oficial (INSTALACAO.md, passo 4).
+base-de-dados/ml-100k.zip
+base-de-dados/ml-100k/
+
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+

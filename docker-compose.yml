@@ -1,0 +1,55 @@
+# O container movielens100k-pg e o volume base-de-dados_pgdata
+# (com a carga e os vetores) pertencem ao projeto compose chamado
+# base-de-dados. Com outro nome, o compose criaria um volume novo e vazio.
+name: base-de-dados
+
+# A definição do banco fica só em base-de-dados/docker-compose.yml.
+# Este arquivo não copia aquele serviço: ele inclui o arquivo.
+include:
+  - base-de-dados/docker-compose.yml
+
+services:
+  # A consulta. O build usa a raiz do repositório, porque a imagem
+  # precisa do código de src-treinamento. A torre vem do volume, abaixo.
+  api:
+    build:
+      context: .
+      dockerfile: src-api-consulta/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: movielens
+      DB_USER: movielens
+      DB_PASSWORD: movielens
+    # A torre não fica dentro da imagem. O container lê a pasta do disco,
+    # então um retreino só pede docker compose restart api.
+    # :ro = só leitura: a API lê, nunca grava.
+    volumes:
+      - ./src-api-consulta/artefatos:/app/artefatos:ro
+    # service_healthy espera o pg_isready do banco. Sem isso a API
+    # subiria antes do Postgres aceitar conexão.
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # A vitrine. Chama a API pelo nome do serviço, api, não por 127.0.0.1.
+  front:
+    build:
+      context: .
+      dockerfile: app-streaming/Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      API_URL: http://api:8000
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: movielens
+      DB_USER: movielens
+      DB_PASSWORD: movielens
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_started

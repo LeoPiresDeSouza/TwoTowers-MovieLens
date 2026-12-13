@@ -1,0 +1,135 @@
+/* Cores do tema. Trocar uma linha troca a cor em todas as telas. */
+:root {
+  --fundo:       #0B1A2E;
+  --superficie:  #13294B;
+  --borda:       #1F3A66;
+  --texto:       #E6F1FB;
+  --texto-suave: #85B7EB;
+  --botao:       #185FA5;
+  --botao-hover: #378ADD;
+  --botao-texto: #FFFFFF;
+  --apagado:     #3A4F6E;
+}
+
+/* border-box faz padding e borda entrarem na largura declarada. */
+* { box-sizing: border-box; }
+
+/* Fundo azul-marinho e a fonte do sistema, sem arquivo de fonte externo. */
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+a { color: var(--texto-suave); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+h2 { font-size: 18px; font-weight: 600; margin: 24px 0 10px; }
+
+/* Largura máxima de 1100px, centralizada, com 16px nas laterais. */
+.pagina { max-width: 1100px; margin: 0 auto; padding: 0 16px 32px; }
+
+/* Cabeçalho igual em todas as telas. flex-wrap desce os itens se a tela for estreita. */
+.cabecalho {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 0; border-bottom: 1px solid var(--borda); margin-bottom: 8px;
+}
+.cabecalho .marca { font-size: 18px; font-weight: 600; color: var(--texto); }
+.cabecalho nav a { margin: 0 8px; }
+.cabecalho .perfil { font-size: 13px; color: var(--texto-suave); }
+
+/* Botões preenchidos, cantos de 8px, texto branco. */
+.botao, button {
+  display: inline-block;
+  background: var(--botao); color: var(--botao-texto);
+  border: 0; border-radius: 8px; padding: 8px 14px;
+  font: inherit; font-size: 14px; cursor: pointer; text-decoration: none;
+}
+.botao:hover, button:hover { background: var(--botao-hover); text-decoration: none; }
+.botao.apagado, .botao.apagado:hover { background: var(--apagado); cursor: default; }
+.botoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.botoes form { margin: 0; }
+
+/* Estrelas: cinco botões de formulário, sem o preenchimento azul. */
+.estrelas { display: flex; }
+.estrelas form { margin: 0; }
+.estrelas button { background: none; padding: 0 2px; font-size: 22px; color: var(--texto-suave); }
+.estrelas button:hover { background: none; color: var(--texto); }
+
+/* Campos de texto e listas. */
+input, select {
+  background: var(--superficie); color: var(--texto);
+  border: 1px solid var(--borda); border-radius: 8px; padding: 7px 10px; font: inherit;
+}
+label { font-size: 13px; color: var(--texto-suave); display: block; margin-bottom: 4px; }
+
+.caixa { background: var(--superficie); border: 1px solid var(--borda); border-radius: 8px; padding: 14px 16px; }
+.suave { color: var(--texto-suave); font-size: 13px; }
+.aviso { background: var(--superficie); border: 1px solid var(--borda); border-radius: 8px; padding: 12px 16px; color: var(--texto-suave); }
+
+/* Caixa fixa no canto inferior direito. Sem sombra e sem animação. */
+.registro {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: auto;
+  top: auto;
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--superficie);
+  border: 1px solid var(--botao-hover);
+  border-radius: 8px;
+  color: var(--texto);
+}
+.registro p { margin: 0 0 10px; }
+
+/* Grade dos cartões. auto-fill desce uma linha quando a tela estreita. Sem carrossel. */
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+
+/* Capa gerada, proporção 2:3. A cor vem da classe capa-leve, capa-aventura, etc. */
+.capa {
+  display: flex; flex-direction: column; justify-content: space-between;
+  aspect-ratio: 2 / 3; border-radius: 8px; padding: 10px;
+  text-decoration: none;
+}
+.capa:hover { text-decoration: none; outline: 2px solid var(--botao-hover); }
+.capa .genero { font-size: 13px; }
+.capa .titulo { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.capa .ano    { font-size: 13px; }
+.capa .parou  { font-size: 12px; margin-top: 4px; }
+
+.capa-aventura     { background: #993C1D; color: #FAECE7; }
+.capa-leve         { background: #854F0B; color: #FAEEDA; }
+.capa-emocao       { background: #993556; color: #FBEAF0; }
+.capa-imaginacao   { background: #534AB7; color: #EEEDFE; }
+.capa-tensao       { background: #5F5E5A; color: #F1EFE8; }
+.capa-real         { background: #0F6E56; color: #E1F5EE; }
+.capa-desconhecido { background: #3A4F6E; color: #E6F1FB; }
+
+/* Página do filme: capa de 220px à esquerda. Abaixo de 600px, a capa vai para cima. */
+.filme { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; margin-top: 16px; }
+@media (max-width: 600px) { .filme { grid-template-columns: minmax(0, 1fr); } .filme .capa { max-width: 220px; } }
+
+/* Caixas da entrada. O hover só troca a cor da borda.
+   O cartão é um formulário. O botão cobre a caixa e não usa o azul dos outros botões. */
+.perfis .caixa { display: block; color: var(--texto); }
+.perfis .caixa:hover { border-color: var(--botao-hover); text-decoration: none; }
+.perfis form.caixa { padding: 0; }
+.perfis form.caixa button {
+  display: block; width: 100%; text-align: left;
+  background: none; color: var(--texto); padding: 14px 16px;
+}
+.perfis form.caixa button:hover { background: none; }
+.etiqueta { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 8px; background: var(--borda); color: var(--texto-suave); margin-top: 6px; }
+.formulario { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; align-items: end; }
+
+/* Botões de gênero do catálogo e os links de página. */
+.filtros { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.filtros .botao { padding: 5px 10px; font-size: 13px; }
+.filtros .botao.atual { background: var(--botao-hover); }
+.paginacao { display: flex; justify-content: space-between; margin-top: 16px; }

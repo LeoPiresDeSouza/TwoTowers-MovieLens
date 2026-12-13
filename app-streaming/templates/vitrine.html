@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Blues Estudo</title>
+<link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+<div class="pagina">
+{% include "cabecalho.html" %}
+<h2>Para você</h2>
+{% if aviso %}
+<p class="aviso">{{ aviso }}</p>
+{% else %}
+<div class="grade">
+  {% for filme in filmes %}
+  {% include "cartao.html" %}
+  {% endfor %}
+</div>
+{% endif %}
+{% if interesses %}
+<h2>Combina com seus interesses recentes</h2>
+<p>A partir das suas notas altas: {{ base_titulos }}</p>
+<div class="grade">
+  {% for filme in interesses %}
+  {% include "cartao.html" %}
+  {% endfor %}
+</div>
+{% endif %}
+{% if continuar %}
+<h2>Continuar assistindo</h2>
+<div class="grade">
+  {% for filme in continuar %}
+  {% include "cartao.html" %}
+  {% endfor %}
+</div>
+{% endif %}
+</div>
+</body>
+</html>

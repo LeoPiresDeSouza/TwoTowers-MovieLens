@@ -1,0 +1,13 @@
+# O build não leva o ambiente local, a senha nem o zip do MovieLens. A licença não permite redistribuir o zip.
+.venv
+**/.venv
+**/.venv/**
+__pycache__
+**/__pycache__/**
+.pytest_cache
+**/.pytest_cache/**
+*.egg-info
+**/*.egg-info/**
+.env
+**/.env
+base-de-dados/ml-100k.zip

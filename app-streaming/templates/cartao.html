@@ -1,0 +1,8 @@
+<a class="capa capa-{{ filme.familia }}" href="/filmes/{{ filme.filme_id }}">
+  <span class="genero">{{ filme.genero_principal }}</span>
+  <span>
+    <span class="titulo">{{ filme.titulo_curto }}</span><br>
+    {% if filme.ano %}<span class="ano">{{ filme.ano }}</span>{% endif %}
+    {% if filme.parou_em %}<div class="parou">parou em {{ filme.parou_em }}%</div>{% endif %}
+  </span>
+</a>

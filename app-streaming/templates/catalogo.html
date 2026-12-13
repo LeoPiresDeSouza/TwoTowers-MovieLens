@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Blues Estudo</title>
+<link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+<div class="pagina">
+{% include "cabecalho.html" %}
+<h1>Catálogo</h1>
+<div class="filtros">
+  {% for botao in botoes %}
+  <a class="botao{% if botao.atual %} atual{% endif %}" href="{{ botao.href }}">{{ botao.nome }}</a>
+  {% endfor %}
+</div>
+<form class="botoes" method="get" action="/catalogo">
+  <input type="hidden" name="genero" value="{{ genero }}">
+  <input type="text" name="busca" value="{{ busca }}" placeholder="Buscar pelo título">
+  <button type="submit">Buscar</button>
+</form>
+<div class="grade">
+  {% for filme in filmes %}
+  {% include "cartao.html" %}
+  {% endfor %}
+</div>
+<div class="paginacao">
+  {% if anterior %}
+  <a href="{{ anterior }}">← Anterior</a>
+  {% else %}
+  <span></span>
+  {% endif %}
+  <span class="suave">Página {{ pagina }}</span>
+  {% if proxima %}
+  <a href="{{ proxima }}">Próxima →</a>
+  {% else %}
+  <span></span>
+  {% endif %}
+</div>
+</div>
+</body>
+</html>

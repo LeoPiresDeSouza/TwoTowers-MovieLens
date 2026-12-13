@@ -1,0 +1,7 @@
+<header class="cabecalho">
+  <span class="marca">Deep Blues Estudo</span>
+  {% if perfil %}
+  <nav><a href="/">Para você</a> · <a href="/catalogo">Catálogo</a></nav>
+  <span class="perfil">{{ perfil.nome }} · #{{ perfil.usuario_id }} · <a href="/sair">Trocar perfil</a></span>
+  {% endif %}
+</header>

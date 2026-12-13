@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Blues Estudo</title>
+<link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+<div class="pagina">
+{% include "cabecalho.html" %}
+<h1>Quem está assistindo?</h1>
+
+{% if aviso %}
+<p class="aviso">{{ aviso }}</p>
+{% endif %}
+
+<h2>Perfis de exemplo</h2>
+<div class="grade perfis">
+  {% for item in exemplos %}
+  <form method="post" action="/entrar" class="caixa">
+    <input type="hidden" name="usuario_id" value="{{ item.usuario_id }}">
+    <button type="submit">
+      <strong>{{ item.nome }}</strong> <span class="suave">#{{ item.usuario_id }}</span><br>
+      <span class="suave">{{ item.idade }} anos · {{ item.ocupacao }}</span><br>
+      <span class="etiqueta">{{ item.etiqueta }}</span>
+    </button>
+  </form>
+  {% endfor %}
+</div>
+
+<h2>Procurar perfil</h2>
+<form class="botoes" method="get" action="/entrar">
+  <input type="text" name="busca" placeholder="Clara ou 450" value="{{ busca }}">
+  <select name="ocupacao">
+    <option value="">todas as ocupações</option>
+    {% for item in ocupacoes %}
+    <option value="{{ item }}" {% if item == ocupacao %}selected{% endif %}>{{ item }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" name="procurar" value="1">Procurar</button>
+</form>
+{% if busca or ocupacao or procurar %}
+{% if total > 20 %}
+<p class="suave">Mostrando 20 de {{ total }}.</p>
+{% endif %}
+<div class="grade perfis">
+  {% for item in resultados %}
+  <form method="post" action="/entrar" class="caixa">
+    <input type="hidden" name="usuario_id" value="{{ item.usuario_id }}">
+    <button type="submit">
+      <strong>{{ item.nome }}</strong> <span class="suave">#{{ item.usuario_id }}</span><br>
+      <span class="suave">{{ item.idade }} anos · {{ item.ocupacao }}</span>
+    </button>
+  </form>
+  {% endfor %}
+  {% if not resultados %}
+  <p class="suave">Nenhum perfil encontrado.</p>
+  {% endif %}
+</div>
+{% endif %}
+
+<h2>Criados aqui</h2>
+<div class="grade perfis">
+  {% for item in criados %}
+  <form method="post" action="/entrar" class="caixa">
+    <input type="hidden" name="usuario_id" value="{{ item.usuario_id }}">
+    <button type="submit">
+      <strong>{{ item.nome }}</strong> <span class="suave">#{{ item.usuario_id }}</span><br>
+      <span class="suave">{{ item.idade }} anos · {{ item.ocupacao }}</span>
+    </button>
+  </form>
+  {% endfor %}
+</div>
+
+<h2>Criar perfil</h2>
+<form class="caixa formulario" method="post" action="/perfis">
+  <div><label>Nome</label><input type="text" name="nome" placeholder="Ana S."></div>
+  <div><label>Idade</label><input type="number" name="idade" value="28"></div>
+  <div>
+    <label>Sexo</label>
+    <select name="sexo"><option>F</option><option>M</option></select>
+  </div>
+  <div>
+    <label>Ocupação</label>
+    <select name="ocupacao">
+      {% for ocupacao in ocupacoes %}
+      <option>{{ ocupacao }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div><button type="submit">Criar perfil</button></div>
+</form>
+</div>
+</body>
+</html>

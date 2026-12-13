@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Blues Estudo</title>
+<link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+<div class="pagina">
+{% include "cabecalho.html" %}
+<div class="filme">
+  {% include "cartao.html" %}
+  <div>
+    <h1>{{ titulo }}</h1>
+    <p class="suave">{{ generos }}</p>
+    <p>Nota média {{ texto_media }} ({{ n_avaliacoes }} avaliações)</p>
+    {% if parou_em %}
+    <p class="suave">Você parou em {{ parou_em }}%.</p>
+    {% endif %}
+
+    <div class="botoes">
+      {% if tem_imdb %}
+      <!-- target="_blank" abre o IMDb em outra aba. A página do filme continua aberta. -->
+      <a class="botao" href="/filmes/{{ filme.filme_id }}/imdb" target="_blank">Mais informações no IMDb</a>
+      {% else %}
+      <span class="botao apagado">Não disponível</span>
+      {% endif %}
+    </div>
+
+    <p class="suave">Os botões abaixo não tocam vídeo. Cada clique simula o que a pessoa fez e grava um evento na navegação.</p>
+
+    <div class="botoes">
+      <form method="post" action="/filmes/{{ filme.filme_id }}/eventos">
+        <input type="hidden" name="acao" value="trailer">
+        <button type="submit">Trailer</button>
+      </form>
+      <form method="post" action="/filmes/{{ filme.filme_id }}/eventos">
+        <input type="hidden" name="acao" value="play">
+        <input type="hidden" name="valor" value="0.4">
+        <button type="submit">40%</button>
+      </form>
+      <form method="post" action="/filmes/{{ filme.filme_id }}/eventos">
+        <input type="hidden" name="acao" value="play">
+        <input type="hidden" name="valor" value="0.6">
+        <button type="submit">60%</button>
+      </form>
+      <form method="post" action="/filmes/{{ filme.filme_id }}/eventos">
+        <input type="hidden" name="acao" value="play">
+        <input type="hidden" name="valor" value="0.8">
+        <button type="submit">80%</button>
+      </form>
+      <form method="post" action="/filmes/{{ filme.filme_id }}/eventos">
+        <input type="hidden" name="acao" value="play">
+        <input type="hidden" name="valor" value="1.0">
+        <button type="submit">Filme todo</button>
+      </form>
+    </div>
+
+    <p class="suave">Sua nota</p>
+    <div class="estrelas">
+      {% for estrela in estrelas %}
+      <form method="post" action="/filmes/{{ filme.filme_id }}/eventos">
+        <input type="hidden" name="acao" value="nota">
+        <input type="hidden" name="valor" value="{{ estrela.valor }}">
+        <button type="submit">{{ estrela.simbolo }}</button>
+      </form>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% if parecidos %}
+<h2>Quem gostou deste também costuma gostar de</h2>
+<div class="grade">
+  {% for filme in parecidos %}
+  {% include "cartao.html" %}
+  {% endfor %}
+</div>
+{% endif %}
+{% if registrado %}
+<!-- method="dialog" fecha a janela sem JavaScript e sem recarregar a página. -->
+<dialog open class="registro">
+  <p>{{ registrado }}</p>
+  <form method="dialog"><button>Fechar</button></form>
+</dialog>
+{% endif %}
+</div>
+</body>
+</html>
