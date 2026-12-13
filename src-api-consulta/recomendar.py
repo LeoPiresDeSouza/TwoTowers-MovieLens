@@ -64,6 +64,7 @@ INTERESSES = 10
 torre = None
 norma = None
 vocab = None
+filmes_conhecidos = []
 aviso = ""
 
 arquivo_torre = pasta_artefatos / "torre_usuario.keras"
@@ -78,6 +79,14 @@ else:
     # ler_parametros devolve a régua e os vocabulários gravados.
     # Não chama mean nem refaz o dicionário de ids.
     norma, vocab = artefatos.ler_parametros(pasta_artefatos)
+
+    # Os filmes que o treino conheceu: os que têm linha própria na tabela
+    # de embedding. tokens_filmes_ids é o dicionário filme_id -> índice;
+    # keys() são os filme_id. Os outros (lançados ou avaliados só depois
+    # do corte de 1998) caem todos na linha 0, a do "filme desconhecido":
+    # o vetor deles não diz quem gosta deles. list() vira uma lista de int,
+    # que o SQL recebe em ANY(:conhecidos).
+    filmes_conhecidos = list(vocab.tokens_filmes_ids.keys())
 
     # load_model lê a arquitetura e os decimais do arquivo .keras.
     # O argumento é o caminho do arquivo. Não passamos pesos à parte.
@@ -387,7 +396,16 @@ def interesses(usuario_id: int):
     são SQL, com a distância de cosseno do pgvector (<=>), a mesma de
     parecidos. Pessoa com filme continua no GET /recomendacoes, com o
     produto escalar do treino (<#>).
+    Só entram filmes que o treino conheceu (filmes_conhecidos), na base e
+    na resposta. Um filme fora do vocabulário usa a linha 0 do embedding,
+    a mesma de todos os desconhecidos: na média, ele puxava a busca para
+    os outros desconhecidos (o caso do Mercury Rising, demo de 2026-12-13).
+    Sem os artefatos não há vocabulário: responde 503, como /recomendacoes.
     """
+
+    if torre is None:
+        # 503: o serviço não está pronto. detail é o texto que volta no JSON.
+        raise HTTPException(status_code=503, detail=aviso)
 
     # engine.connect abre uma conexão e devolve ela no fim do bloco.
     # Não grava nada, então não precisa de transação.
@@ -412,11 +430,16 @@ def interesses(usuario_id: int):
                 ) u
                 JOIN filmes f ON f.filme_id = u.filme_id
                 WHERE u.valor >= 4
+                  AND u.filme_id = ANY(:conhecidos)
                 ORDER BY u.ocorrido_em DESC
                 LIMIT :base
                 """
             ),
-            {"usuario_id": usuario_id, "base": BASE_INTERESSES},
+            {
+                "usuario_id": usuario_id,
+                "base": BASE_INTERESSES,
+                "conhecidos": filmes_conhecidos,
+            },
         )
         base = []
         ids = []
@@ -475,13 +498,17 @@ def interesses(usuario_id: int):
         # play com valor 1.0: o filme todo. Trailer e play parcial ficam.
         # nota, qualquer valor: o que a pessoa avaliou na aplicação já
         # foi visto. Isso também tira a base e os de nota baixa.
+        # ANY(:conhecidos) deixa só os filmes que o treino conheceu: os
+        # desconhecidos ficam parecidos entre si (todos usam a linha 0)
+        # e não com o gosto da pessoa.
         linhas = conexao.execute(
             text(
                 """
                 SELECT v.filme_id, f.titulo
                 FROM filmes_vetores v
                 JOIN filmes f ON f.filme_id = v.filme_id
-                WHERE v.filme_id NOT IN (
+                WHERE v.filme_id = ANY(:conhecidos)
+                  AND v.filme_id NOT IN (
                     SELECT filme_id FROM avaliacoes
                     WHERE usuario_id = :usuario_id
                   )
@@ -504,6 +531,7 @@ def interesses(usuario_id: int):
                 "usuario_id": usuario_id,
                 "vetor": texto_vetor,
                 "limite": INTERESSES,
+                "conhecidos": filmes_conhecidos,
             },
         )
         filmes = []
