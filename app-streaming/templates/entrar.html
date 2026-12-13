@@ -74,6 +74,7 @@
 </div>
 
 <h2>Criar perfil</h2>
+{% if aviso_demo %}<p class="suave">Este perfil é temporário: ele some na limpeza diária da demonstração.</p>{% endif %}
 <form class="caixa formulario" method="post" action="/perfis">
   <div><label>Nome</label><input type="text" name="nome" placeholder="Ana S."></div>
   <div><label>Idade</label><input type="number" name="idade" value="28"></div>
@@ -91,6 +92,7 @@
   </div>
   <div><button type="submit">Criar perfil</button></div>
 </form>
+{% include "rodape.html" %}
 </div>
 </body>
 </html>

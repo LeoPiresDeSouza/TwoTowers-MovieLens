@@ -51,7 +51,17 @@ engine = create_engine(
 # Esta pasta é app-streaming, onde estão static/ e templates/.
 pasta = Path(__file__).resolve().parent
 
-app = FastAPI(title="Deep Blues Estudo")
+# FastAPI cria a aplicação. title é o nome que aparece nos logs.
+# docs_url, redoc_url e openapi_url = None desligam as páginas automáticas
+# de documentação (/docs, /redoc e /openapi.json). Esta aplicação devolve
+# páginas HTML, não uma API: não há o que documentar, e na demonstração
+# pública essas páginas só mostrariam as rotas internas.
+app = FastAPI(
+    title="Deep Blues Estudo",
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None,
+)
 
 # mount publica a pasta static no endereço /static.
 # directory é o caminho no disco. name é o nome interno do FastAPI.
@@ -59,6 +69,13 @@ app.mount("/static", StaticFiles(directory=pasta / "static"), name="static")
 
 # Jinja2Templates lê os HTML desta pasta quando uma rota pede um template.
 templates = Jinja2Templates(directory=pasta / "templates")
+
+# AVISO_DEMO é o texto do aviso da demonstração pública: os perfis e as
+# notas criados lá são apagados todo dia. Em casa a variável não existe,
+# e getenv devolve o segundo argumento, "": o aviso não aparece.
+# env.globals é o dicionário de variáveis que todos os templates enxergam,
+# sem cada rota precisar passar o aviso no context.
+templates.env.globals["aviso_demo"] = os.getenv("AVISO_DEMO", "")
 
 # Os cinco perfis da especificação. O nome não está aqui: vem de usuarios_nomes.
 # A etiqueta explica por que este id está na entrada.

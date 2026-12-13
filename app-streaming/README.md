@@ -29,6 +29,8 @@ copy .env.example .env
 
 `.env` não entra no Git. Uma variável que já existe no ambiente ganha do valor do arquivo.
 
+`AVISO_DEMO` (opcional) é para uma demonstração pública: o texto vira um aviso no topo de todas as páginas e uma linha em "Criar perfil". Sem ela, nada aparece. As páginas automáticas do FastAPI (`/docs`, `/redoc`, `/openapi.json`) ficam desligadas: esta aplicação devolve HTML, não uma API.
+
 A API precisa estar no ar em `http://127.0.0.1:8000`. O Postgres do `base-de-dados` também, na porta 5432.
 
 ## Subida

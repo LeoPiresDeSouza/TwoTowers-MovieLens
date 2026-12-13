@@ -133,3 +133,7 @@ label { font-size: 13px; color: var(--texto-suave); display: block; margin-botto
 .filtros .botao { padding: 5px 10px; font-size: 13px; }
 .filtros .botao.atual { background: var(--botao-hover); }
 .paginacao { display: flex; justify-content: space-between; margin-top: 16px; }
+
+/* Rodapé: crédito dos dados e link do código, em todas as páginas. */
+.rodape { margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--borda); color: var(--texto-suave); font-size: 12px; }
+.rodape a { color: inherit; }
