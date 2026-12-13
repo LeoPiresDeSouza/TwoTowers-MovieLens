@@ -4913,6 +4913,7 @@ LIMIT 20</code></pre>
 FROM filmes_vetores v
 JOIN filmes f ON f.filme_id = v.filme_id
 WHERE v.filme_id &lt;&gt; :filme_id                     -- tira o próprio filme
+  AND v.filme_id = ANY(:conhecidos)   -- só filmes que o treino conheceu (quadro da seção 5)
 ORDER BY v.embedding &lt;=&gt; CAST(:vetor AS vector) ASC  -- distância de cosseno
 LIMIT 10</code></pre>
   </div>
