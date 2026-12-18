@@ -53,4 +53,4 @@ O código deste repositório está sob a licença MIT ([LICENSE](LICENSE)). A li
 
 ## Como foi feito
 
-Projeto de estudo de Léo Pires de Souza, feito durante a pós-graduação em Engenharia de Software em IA Aplicada da [Faculdade UNIPDS](https://unipds.com.br/#cursos), em parceria com a Anhanguera (em andamento). A ideia nasceu numa conversa com o ChatGPT, que também revisou a apostila. A especificação de cada etapa, a revisão do código e a apostila foram feitas com o Claude. O código foi escrito à mão, no Cursor, uma função de cada vez, com comentários longos de propósito: são as notas de estudo.
+Projeto de estudo de Léo Pires de Souza, feito durante a pós-graduação em Engenharia de Software em IA Aplicada da [Faculdade UNIPDS](https://unipds.com.br/#cursos), em parceria com a Anhanguera (em andamento). A ideia nasceu numa conversa com o ChatGPT, que também revisou a apostila. A especificação de cada etapa, a revisão do código e a apostila foram feitas com o Claude. O código foi feito no Cursor, a partir dos prompts montados com o Claude, uma função de cada vez, com comentários longos de propósito: são as notas de estudo.
